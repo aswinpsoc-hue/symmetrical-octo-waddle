@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="APIWatch - Open-source API monitoring dashboard">
+  <title>APIWatch — API Monitoring</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-icon">A</span>
+      <span>API<span class="brand-light">Watch</span></span>
+    </a>
+
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item active" href="/">
+      <span>▦</span> Overview
+    </a>
+
+    <div class="sidebar-bottom">
+      <div class="system-card">
+        <span class="live-dot"></span>
+        Monitoring engine
+        <small>Running locally</small>
+      </div>
+      <div class="version">APIWATCH v1.0.0</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">WORKSPACE / OVERVIEW</div>
+        <h1>API Overview</h1>
+      </div>
+      <div class="top-actions">
+        <span class="live-label"><span class="live-dot"></span> System active</span>
+        <button class="primary-btn" id="openModal">＋ Add endpoint</button>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <div class="eyebrow">MONITORING CENTER</div>
+        <h2>Everything is under control.</h2>
+        <p>Keep track of your APIs, performance and uptime in one place.</p>
+      </div>
+      <div class="welcome-mark">◉</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <div class="stat-heading">TOTAL ENDPOINTS <span>◫</span></div>
+        <div class="stat-value" id="total">0</div>
+        <div class="stat-note">Registered APIs</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-heading">OPERATIONAL <span>↗</span></div>
+        <div class="stat-value green" id="online">0</div>
+        <div class="stat-note">Healthy endpoints</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-heading">DOWN <span>⚠</span></div>
+        <div class="stat-value red" id="offline">0</div>
+        <div class="stat-note">Needs attention</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-heading">AVG. RESPONSE <span>◷</span></div>
+        <div class="stat-value" id="average">—</div>
+        <div class="stat-note">Milliseconds</div>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <h2>Monitored endpoints</h2>
+        <p>Manage and inspect your API services.</p>
+      </div>
+      <button class="secondary-btn" id="refresh">↻ Refresh</button>
+    </section>
+
+    <section class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ENDPOINT</th>
+              <th>STATUS</th>
+              <th>RESPONSE TIME</th>
+              <th>LAST CHECKED</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="monitorList">
+            <tr><td colspan="5" class="empty">Loading endpoints...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>APIWatch <span class="muted">— Open-source API monitoring</span></span>
+      <span>Built for developers ♥</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <form class="modal" id="addForm">
+      <div class="modal-heading">
+        <div>
+          <div class="eyebrow">NEW MONITOR</div>
+          <h2>Add API endpoint</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeModal">×</button>
+      </div>
+
+      <label for="name">Endpoint name</label>
+      <input id="name" name="name" placeholder="My production API" maxlength="80" required>
+
+      <label for="url">API URL</label>
+      <input id="url" name="url" type="url" placeholder="https://example.com/api/health" required>
+
+      <p class="form-hint">Use an HTTP or HTTPS endpoint that you own or are authorized to monitor.</p>
+      <p class="form-error" id="formError"></p>
+
+      <button class="primary-btn submit-btn" type="submit" id="submitBtn">Start monitoring →</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
