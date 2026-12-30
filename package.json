@@ -1,0 +1,22 @@
+
+{
+  "name": "apiwatch",
+  "version": "1.0.0",
+  "description": "An open-source API monitoring platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "api",
+    "monitoring",
+    "uptime",
+    "open-source",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
